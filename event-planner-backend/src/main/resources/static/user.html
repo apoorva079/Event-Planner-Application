@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Upcoming Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="welcome-message">Welcome, User!</h1>
+        <button onclick="window.logout()">Log Out</button>
+
+        <h2>Upcoming Events</h2>
+        <div id="events-list-container">
+            <p>Loading events...</p>
+            </div>
+
+        <h2>My RSVPs</h2>
+        <button onclick="userPageLogic.toggleMyRsvps()">Show/Hide My Responses</button>
+        <div id="my-rsvps-container" style="display: none;">
+             <p>Loading your responses...</p>
+            </div>
+        
+        <div id="response-message"></div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script>
+        // Start the logic for the user page immediately
+        document.addEventListener('DOMContentLoaded', () => {
+      
+            if (window.userPageLogic) {
+                userPageLogic.initUserDashboard();
+            }
+        });
+    </script>
+</body>
+</html>
